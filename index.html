@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>💕 Invitación Especial 💕</title>
+
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff8fc7,
+                    #c58cff,
+                    #ffd4eb
+                );
+
+            overflow-x: hidden;
+
+        }
+
+
+        /* =========================
+           CORAZONES
+        ========================= */
+
+        .corazon {
+
+            position: fixed;
+
+            bottom: -60px;
+
+            font-size: 25px;
+
+            animation:
+                subir 8s linear infinite;
+
+            pointer-events: none;
+
+            z-index: 1;
+
+        }
+
+
+        @keyframes subir {
+
+            0% {
+
+                transform:
+                    translateY(0)
+                    rotate(0deg);
+
+                opacity: 0;
+
+            }
+
+            20% {
+
+                opacity: 1;
+
+            }
+
+            100% {
+
+                transform:
+                    translateY(-110vh)
+                    rotate(360deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =========================
+           SOBRE
+        ========================= */
+
+        #sobrePantalla {
+
+            position: fixed;
+
+            inset: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            flex-direction: column;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff8fc7,
+                    #c58cff
+                );
+
+            z-index: 100;
+
+            transition:
+                opacity 1s ease,
+                visibility 1s ease;
+
+        }
+
+
+        #sobrePantalla.oculto {
+
+            opacity: 0;
+
+            visibility: hidden;
+
+        }
+
+
+        .textoSobre {
+
+            color: white;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            margin-bottom: 25px;
+
+            text-align: center;
+
+        }
+
+
+        .sobre {
+
+            width: 280px;
+
+            height: 190px;
+
+            background: #fff;
+
+            border-radius: 15px;
+
+            position: relative;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 20px 50px
+                rgba(80, 20, 80, .35);
+
+            animation:
+                flotar 2s infinite ease-in-out;
+
+        }
+
+
+        .sobre::before {
+
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 0;
+            height: 0;
+
+            border-left:
+                140px solid transparent;
+
+            border-right:
+                140px solid transparent;
+
+            border-top:
+                100px solid #ff69aa;
+
+            transform-origin: top;
+
+            transition:
+                transform .8s ease;
+
+            z-index: 3;
+
+        }
+
+
+        .sobre.abierto::before {
+
+            transform:
+                rotateX(180deg);
+
+        }
+
+
+        .sobre::after {
+
+            content: "💌";
+
+            position: absolute;
+
+            top: 70px;
+            left: 50%;
+
+            transform:
+                translateX(-50%);
+
+            font-size: 55px;
+
+            z-index: 4;
+
+        }
+
+
+        @keyframes flotar {
+
+            0%,100% {
+
+                transform:
+                    translateY(0);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-12px);
+
+            }
+
+        }
+
+
+        /* =========================
+           TARJETA
+        ========================= */
+
+        .tarjeta {
+
+            width: 92%;
+
+            max-width: 450px;
+
+            padding: 35px 25px;
+
+            background:
+                rgba(255,255,255,.96);
+
+            border-radius: 30px;
+
+            text-align: center;
+
+            box-shadow:
+                0 20px 60px
+                rgba(80,20,80,.35);
+
+            position: relative;
+
+            z-index: 10;
+
+            animation:
+                aparecer 1s ease;
+
+        }
+
+
+        @keyframes aparecer {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    scale(.7);
+
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    scale(1);
+
+            }
+
+        }
+
+
+        .corona {
+
+            font-size: 58px;
+
+            animation:
+                saltar 1.5s infinite;
+
+        }
+
+
+        @keyframes saltar {
+
+            0%,100% {
+
+                transform:
+                    translateY(0);
+
+            }
+
+            50% {
+
+                transform:
+                    translateY(-10px);
+
+            }
+
+        }
+
+
+        h1 {
+
+            margin-top: 12px;
+
+            color: #e83e91;
+
+            font-size: 34px;
+
+        }
+
+
+        .subtitulo {
+
+            margin-top: 10px;
+
+            color: #777;
+
+            font-size: 17px;
+
+            line-height: 1.5;
+
+        }
+
+
+        /* =========================
+           FOTO
+        ========================= */
+
+        .foto {
+
+            width: 170px;
+
+            height: 170px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            margin: 20px auto;
+
+            display: block;
+
+            border: 6px solid white;
+
+            box-shadow:
+                0 8px 25px
+                rgba(180,50,130,.3);
+
+        }
+
+
+        /* =========================
+           MENSAJE
+        ========================= */
+
+        .mensaje {
+
+            margin-top: 20px;
+
+            padding: 20px;
+
+            background: #fff0f8;
+
+            border-radius: 20px;
+
+            color: #555;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =========================
+           BOTONES
+        ========================= */
+
+        button {
+
+            margin-top: 20px;
+
+            padding: 15px 28px;
+
+            border: none;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff4fa3,
+                    #b45cff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 8px 20px
+                rgba(200,60,160,.3);
+
+            transition:
+                .3s;
+
+        }
+
+
+        button:hover {
+
+            transform:
+                scale(1.07);
+
+        }
+
+
+        /* =========================
+           DETALLES
+        ========================= */
+
+        .detalles {
+
+            display: none;
+
+            margin-top: 20px;
+
+            animation:
+                aparecer .8s ease;
+
+        }
+
+
+        .detalle {
+
+            margin: 10px 0;
+
+            padding: 14px;
+
+            background: #fff0f8;
+
+            border-radius: 15px;
+
+            color: #65385e;
+
+            font-weight: bold;
+
+        }
+
+
+        .frase {
+
+            margin-top: 20px;
+
+            color: #c04b91;
+
+            font-style: italic;
+
+        }
+
+
+        /* =========================
+           WHATSAPP
+        ========================= */
+
+        .whatsapp {
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #25D366,
+                    #128C7E
+                );
+
+        }
+
+
+        /* =========================
+           MUSICA
+        ========================= */
+
+        .musica {
+
+            position: fixed;
+
+            bottom: 20px;
+
+            right: 20px;
+
+            z-index: 200;
+
+            width: 50px;
+
+            height: 50px;
+
+            padding: 0;
+
+            border-radius: 50%;
+
+            font-size: 22px;
+
+        }
+
+
+        /* =========================
+           CONFETI
+        ========================= */
+
+        .confeti {
+
+            position: fixed;
+
+            width: 10px;
+
+            height: 18px;
+
+            top: -30px;
+
+            z-index: 300;
+
+            animation:
+                caer 3s linear forwards;
+
+        }
+
+
+        @keyframes caer {
+
+            to {
+
+                transform:
+                    translateY(110vh)
+                    rotate(720deg);
+
+                opacity: 0;
+
+            }
+
+        }
+
+
+        /* =========================
+           CELULAR
+        ========================= */
+
+        @media(max-width:500px) {
+
+            .tarjeta {
+
+                width: 94%;
+
+                padding:
+                    28px 18px;
+
+            }
+
+
+            h1 {
+
+                font-size: 29px;
+
+            }
+
+
+            .sobre {
+
+                width: 250px;
+
+                height: 170px;
+
+            }
+
+
+            .sobre::before {
+
+                border-left-width:
+                    125px;
+
+                border-right-width:
+                    125px;
+
+            }
+
+        }
+@keyframes caerConfeti {
+
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+
+}
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         CORAZONES
+    ========================= -->
+
+    <div class="corazon"
+         style="left:5%;animation-delay:0s;">
+        💗
+    </div>
+
+    <div class="corazon"
+         style="left:20%;animation-delay:2s;">
+        💕
+    </div>
+
+    <div class="corazon"
+         style="left:40%;animation-delay:4s;">
+        💜
+    </div>
+
+    <div class="corazon"
+         style="left:60%;animation-delay:1s;">
+        💖
+    </div>
+
+    <div class="corazon"
+         style="left:80%;animation-delay:3s;">
+        💗
+    </div>
+
+    <div class="corazon"
+         style="left:95%;animation-delay:5s;">
+        💕
+    </div>
+
+
+    <!-- =========================
+         SOBRE
+    ========================= -->
+
+    <div id="sobrePantalla">
+
+        <div class="textoSobre">
+
+            💕 Tienes una invitación especial 💕
+
+        </div>
+
+
+        <div class="sobre"
+             id="sobre"
+             onclick="abrirSobre()">
+
+        </div>
+
+
+        <p style="
+            color:white;
+            margin-top:25px;
+            font-size:16px;
+        ">
+
+            👆 Toca el sobre para abrirlo
+
+        </p>
+
+    </div>
+
+
+    <!-- =========================
+         TARJETA
+    ========================= -->
+
+    <div class="tarjeta">
+
+
+        <div class="corona">
+
+            👑
+
+        </div>
+
+
+        <h1>
+
+            ¡Estás Invitad@! 💕
+
+        </h1>
+
+
+        <p class="subtitulo">
+
+            Porque una persona especial
+            merece una celebración especial ✨
+
+        </p>
+
+
+        <!-- FOTO -->
+
+        <img src="foto.jpg" alt="Foto especial" class="foto">
+        >
+
+
+        <div class="mensaje">
+
+            💖 Prepárate para una noche llena
+            de risas, música, diversión
+            y momentos inolvidables. 💖
+
+            <br><br>
+
+            ¡No puedes faltar! 🥳
+
+        </div>
+
+
+        <button
+            onclick="mostrarDetalles()">
+
+            💌 Abrir invitación
+
+        </button>
+
+
+        <!-- DETALLES -->
+
+        <div
+            class="detalles"
+            id="detalles">
+
+
+            <div class="detalle">
+
+                📅 21 de octubre
+
+            </div>
+
+
+            <div class="detalle">
+
+                ⏰ 9:00 PM
+
+            </div>
+
+
+            <div class="detalle">
+
+                📍 Por el Polideportivo
+<a href="https://www.google.com/maps/search/?api=1&query=Polideportivo"
+   target="_blank"
+   style="display:block; text-decoration:none; text-align:center;
+   margin:10px auto 20px; padding:12px 20px; width:fit-content;
+   border-radius:25px; background:#ff4fa3; color:white;
+   font-weight:bold;">
+   📍 Ver ubicación
+</a>
+<a href="https://wa.me/51926473599?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20la%20celebraci%C3%B3n%20del%2021%20de%20octubre%20a%20las%209%3A00%20PM.%20%F0%9F%92%95"
+   target="_blank"
+   style="display:block; text-align:center; text-decoration:none;
+   margin:15px auto; padding:14px 25px; width:fit-content;
+   border-radius:30px; background:#25D366; color:white;
+   font-size:16px; font-weight:bold;">
+   💬 Confirmar asistencia
+</a>
+            </div>
+
+
+            <div class="detalle">
+
+                🤍 Vestimenta: Todos de blanco
+
+            </div>
+
+
+            <p class="frase">
+
+                ✨ Una noche especial
+                merece personas especiales. ✨
+
+            </p>
+
+
+           
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- =========================
+         MUSICA
+    ========================= -->
+
+    <audio
+        id="musica"
+        loop>
+
+        <source
+            src="musica.mp3"
+            type="audio/mpeg">
+
+    </audio>
+
+
+    <button
+        class="musica"
+        onclick="controlarMusica()"
+        id="botonMusica">
+
+        🎵
+
+    </button>
+
+
+    <script>
+
+
+        /* =========================
+           ABRIR SOBRE
+        ========================= */
+
+        function abrirSobre() {
+lanzarConfeti();
+            const sobre =
+                document.getElementById("sobre");
+
+            const pantalla =
+                document.getElementById(
+                    "sobrePantalla"
+                );
+
+
+            sobre.classList.add("abierto");
+
+
+            lanzarConfeti();
+
+
+            setTimeout(function() {
+
+                pantalla.classList.add(
+                    "oculto"
+                );
+
+                iniciarMusica();
+
+            }, 900);
+
+        }
+function lanzarConfeti() {
+
+    for (let i = 0; i < 80; i++) {
+
+        const confeti = document.createElement("div");
+
+        confeti.innerHTML = "🎉";
+
+        confeti.style.position = "fixed";
+        confeti.style.left = Math.random() * 100 + "vw";
+        confeti.style.top = "-30px";
+        confeti.style.fontSize = "20px";
+        confeti.style.zIndex = "9999";
+
+        confeti.style.animation =
+            "caerConfeti 3s linear forwards";
+
+        document.body.appendChild(confeti);
+
+        setTimeout(() => {
+            confeti.remove();
+        }, 3000);
+    }
+}
+
+        /* =========================
+           MOSTRAR DETALLES
+        ========================= */
+
+        function mostrarDetalles() {
+
+            const detalles =
+                document.getElementById(
+                    "detalles"
+                );
+
+
+            detalles.style.display =
+                "block";
+
+
+            const boton =
+                document.querySelector(
+                    ".tarjeta > button"
+                );
+
+
+            boton.style.display =
+                "none";
+
+
+            lanzarConfeti();
+
+        }
+
+
+        /* =========================
+           MUSICA
+        ========================= */
+
+        const musica =
+            document.getElementById(
+                "musica"
+            );
+
+
+        function iniciarMusica() {
+
+            musica.play()
+                .catch(function() {
+
+                    console.log(
+                        "El navegador necesita interacción para reproducir música."
+                    );
+
+                });
+
+        }
+
+
+        function controlarMusica() {
+
+            if (musica.paused) {
+
+                musica.play();
+
+                document.getElementById(
+                    "botonMusica"
+                ).textContent = "🔊";
+
+            } else {
+
+                musica.pause();
+
+                document.getElementById(
+                    "botonMusica"
+                ).textContent = "🎵";
+
+            }
+
+        }
+
+
+        /* =========================
+           WHATSAPP
+        ========================= */
+
+        function confirmarWhatsApp() {
+
+
+            /*
+             * CAMBIA ESTE NUMERO
+             * POR EL NUMERO DE WHATSAPP
+             */
+
+            const numero =
+                "51999999999";
+
+
+            const mensaje =
+                "💕 ¡Hola! Confirmo mi asistencia a la invitación del 21 de octubre a las 9:00 PM. 🤍";
+
+
+            const url =
+                "https://wa.me/"
+                + numero
+                + "?text="
+                + encodeURIComponent(
+                    mensaje
+                );
+
+
+            window.open(
+                url,
+                "_blank"
+            );
+
+        }
+
+
+        /* =========================
+           CONFETI
+        ========================= */
+
+        function lanzarConfeti() {
+
+
+            for (
+                let i = 0;
+                i < 80;
+                i++
+            ) {
+
+
+                const confeti =
+                    document.createElement(
+                        "div"
+                    );
+
+
+                confeti.className =
+                    "confeti";
+
+
+                confeti.style.left =
+                    Math.random() * 100
+                    + "vw";
+
+
+                confeti.style.animationDelay =
+                    Math.random() * 1
+                    + "s";
+
+
+                confeti.style.transform =
+                    "rotate("
+                    + Math.random() * 360
+                    + "deg)";
+
+
+                confeti.style.background =
+                    obtenerColor();
+
+
+                document.body.appendChild(
+                    confeti
+                );
+
+
+                setTimeout(
+                    function() {
+
+                        confeti.remove();
+
+                    },
+                    4000
+                );
+
+            }
+
+        }
+
+
+        function obtenerColor() {
+
+            const colores = [
+
+                "#ff4fa3",
+                "#b45cff",
+                "#ffd166",
+                "#06d6a0",
+                "#ffffff",
+                "#ff6b6b"
+
+            ];
+
+
+            return colores[
+                Math.floor(
+                    Math.random()
+                    * colores.length
+                )
+            ];
+
+        }
+
+
+    </script>
+
+<div style="text-align:center; margin:25px 0;">
+    <button onclick="document.getElementById('musica').play()"
+        style="padding:12px 25px; border:none; border-radius:25px;
+        background:linear-gradient(135deg,#ff4fa3,#b45cff);
+        color:white; font-size:16px; font-weight:bold; cursor:pointer;">
+        🎵 Reproducir música 💕
+    </button>
+
+    <audio id="musica" src="musica.mp3"></audio>
+</div>
+</body>
+
+</html>
